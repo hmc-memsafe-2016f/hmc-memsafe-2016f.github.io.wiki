@@ -34,11 +34,21 @@ and an optional expression at the end, all enclosed by curly braces.
  * If it ends in a semicolon, it's a statement (value of `()`)
  * Otherwise it's an expression
 
+Most things can be either expressions (if no semicolon at the end) or statements (if you add a semicolon).
+
+Assignments **cannot** be expressions, that is `val x = 3` is not a valid expression, but `val x = 3;` **is** a valid statement.
+
  > Style Nit: Avoid ending your function with a return statement, if it's at the end, you can just use the expression.
 
 ### Control Flow
 
-No ternary operators, if else **is** the ternary operator.
+Much of `c/c++` carries over, we'll just note the ones that are different.
+
+No special syntax for ternary operators, the `if else` construct **is** the ternary operator, since it is an expression and thus it's result can be assigned to something.
+```rust
+let x = if condition { value_if_true } else { value_if_false };
+```
+> Rusty Tip: You don't need parens around the condition, but you need curly braces around the blocks for if and else.
 
 In rust, for loops are iterator style:
 ```rust
