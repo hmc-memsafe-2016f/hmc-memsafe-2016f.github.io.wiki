@@ -1,20 +1,26 @@
+## Administrivia
+
 During the course of the year the work will be:
  * Do a presentation with one other partner (sign ups coming out soon!).
  * All work is presentation or homeworks/projects.
  * Implement a graph API (if you really want a different project, check with
                           Alex)
 
+Submit work via pull request.
+
 ## Programming Languages
-Haskell is a well designed language with a lot of PLs theory built in
-Rust is also well deisgned, with a lot of memory management theory built in
+Haskell is a well designed language with a lot of PLs theory built in.
+Rust is also well deisgned, with a lot of memory management theory built in.
 
 ## Rust Stuff
 
-`main` runs when a program is executed
+Like `c/c++`, when a program is executed, `main` runs.
 
-Everything has way to display it
+For any type you create, you can make it printable using `#derive(debug)` on the line before it.  Then you can print it using "debug mode".
+```rust
 println!("Hello {:?}",
-         You can use :#? to print formatted (i.e. for JSON)
+```
+You can use `:#?` to print formatted (i.e. for JSON)
 
 Recall, all variables are immutable by default. Use `mut` to declare them mutable.
 
