@@ -56,15 +56,14 @@ for x in 1..n { //two dots is exclusive range, three dots is inclusive range
   // do something with div
 }
 ```
-While loops are the same as `C/C++` except no parens needed around test
-condition.
+While loops are still around!  You can replace `while true { statement; }` with `loop { statement; }`.
 
 ## Making your own types
 
-There are various ways to generate your own things, which might be treated
-differently 
+There are various ways to generate your own types, which are treated in different ways by the compiler.
 
 ### Type Aliases
+These allow you to reduce typing.
 `type Quotient = {i64, i64};`
 Doesn't type check any differently from a tuple of two integers.
 
@@ -73,35 +72,42 @@ Doesn't type check any differently from a tuple of two integers.
 Initialized by:
 `let quo = Quotient(6,3);`
 This truly **is** a new type, and would type check differently. Just syntactic
-sugar for something we'll see later.
+sugar for something we'll see later.  The fields are not named, just ordered.
 
 ## Record structures
 ```rust
 struct Quotient {
     dividend: i64,
-    divisor: i64, //this comma optional
+    divisor: i64, //this comma optional (allows for easily adding new members)
 }
 ```
+These fields are named, and must be named when creating an instance:
+`let quo = Quotient{ dividend: 4, divisor: 5 };`
+
 ## Style Things
 
-Often make a `new` a "constructor" (not actually a constructor, but a function
-                                    that returns the type)
+We often make a function called `new`.  It bears some similarity to a "constructor" in `c/c++`, but
+it's just a regular function that returns an instance of the type.  We can think of it as a static 
+method because it doesn't take any reference to itself as an argument.
 ```rust
 fn new(divident: i64, divisor: i64) -> Self {
   //initialize
 }
 ```
-non-static methods take `&self` as a reference (or other ways to take self)
+non-static methods take `&self` as a reference (or other ways to take a reference to itself). One example
+is shown below:
 ```rust
 fn eval(&self) -> i64 {
   // eval
 }
 ```
-All the types so far have been product types (think cartesian product).  There
-are also sum types. (Algebraic data types?)
 
-The rust ampersand we will talk about for now as a pointer or a reference, in
-which 
+All the types so far have been product types (think cartesian product, because we're taking
+an element from each of their constituent types).  There are also sum types. 
+(Something something algebraic data types?)
+
+The rust ampersand we will talk about for now as a pointer or a reference, but we will
+become more precise as time goes on.
 
 ## Generics
 
@@ -123,7 +129,7 @@ If you want to carry around information about the potential failure, then
 use `Result<T, E>`, which is either an `Ok(T)` or an `Err(E)`.
 
 ## Higher Order Functions
-The arguments
+These are lambda (anonymous) functions:
 `|i| i / 2`
 or
 `|i| { i / 2 }`
@@ -136,12 +142,10 @@ end up with an `Option<Option<U>>` that you'd get by using `map`, then use
 `and_then` (also called flatmap, since it flattens the options).
 `x.and_then(f)` which will return an `Option<U>`.
 
-### Pound symbol above functions?
-
-
 ## Macros
 
-Macros end with an exclamation point.
+Macros end with an exclamation point.  
+> I don't really understand all of this, but I copied down what we had on the slide and some of the motivation.
 
 `try!`
 Perhaps we want to read from a file, a bunch of things that might fail, and we
