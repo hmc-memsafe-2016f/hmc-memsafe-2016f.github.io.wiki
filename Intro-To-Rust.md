@@ -38,7 +38,7 @@ Most things can be either expressions (if no semicolon at the end) or statements
 
 Assignments **cannot** be expressions, that is `val x = 3` is not a valid expression, but `val x = 3;` **is** a valid statement.
 
-You can use pattern matching in assignments! [Read all about patterns](https://doc.rust-lang.org/stable/book/patterns.html)
+You can use pattern matching in assignments! [Read all about patterns!](https://doc.rust-lang.org/stable/book/patterns.html)
 
  > Style Nit: Avoid ending your function with a return statement, if it's at the end, you can just use the expression.
 
