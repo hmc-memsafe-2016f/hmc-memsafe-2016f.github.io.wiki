@@ -1,8 +1,5 @@
-
-# Intro to Rust
-
 During the course of the year the work will be:
- * Do a presentation with one other partner.
+ * Do a presentation with one other partner (sign ups coming out soon!).
  * All work is presentation or homeworks/projects.
  * Implement a graph API (if you really want a different project, check with
                           Alex)
