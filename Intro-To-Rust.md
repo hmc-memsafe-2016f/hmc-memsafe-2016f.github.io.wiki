@@ -113,14 +113,13 @@ fn eval(&self) -> i64 {
 The rust ampersand we will talk about for now as a pointer or a reference, but we will
 become more precise as time goes on.
 
-## Generics
+## Enums
 
-Using this syntax you can create a type with different *variants* for any
-possible type `T`.
+Using this syntax you can create a type with different *variants*. The `Option` enum is also generic over the type parameter `T`, which means for any type `T`, `Option<T>` is either a `Some(T)` or `None`.
 
 ```rust
 enum Option<T> {
-  Some<T>,
+  Some(T),
   None
 }
 
