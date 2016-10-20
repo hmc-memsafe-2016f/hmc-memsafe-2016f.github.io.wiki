@@ -158,3 +158,57 @@ want to halt early before continuing computation for too long.
 try!(Ok(stuff)) => stuff
 try!(Err(err)) => return Err(err)
 ```
+
+
+
+### More Complete Explanation
+
+Suppose you want to write a function like:
+
+```rust
+fn process_file(file_name: String) -> Result<i64,MyError> {
+   // Open file. If it fails, return the error
+   // Read file. If it fails, return the error
+   // Parse the contents as an integer. If it fails, return the error
+   // Return the integer
+}
+```
+
+At each step, you might return an error, so the function looks something like:
+
+```rust
+fn process_file(file_name: String) -> Result<i64,MyError> {
+   let file = match (/* Open file */) {
+      Ok(file) => file,
+      Err(err) => return Err(err),,
+   };
+   let contents = match (/* Read file */) {
+      Ok(contents) => contents,
+      Err(err) => return Err(err),,
+   };
+   /* Parse integer */
+}
+```
+
+However, we notice that a lot of the "return error or continue" code looks the same -- it has similar syntactic structure. This syntactic structure is extracted into the `try!` macro. Try is defined by:
+
+```rust
+macro_rules! try {
+    ($e:expr) => (match $e {
+        Ok(val) => val,
+        Err(err) => return Err(err),
+    });
+}
+```
+
+Thus, the above can be re-written as
+
+```rust
+fn process_file(file_name: String) -> Result<i64,MyError> {
+   let file = try!(/* Open file */);
+   let contents = try!(/* Read file */);
+   /* Parse integer */
+}
+```
+
+Note: Our definition of try here is somewhat simplified. For more information, see the "Error Handling" section of the book.
