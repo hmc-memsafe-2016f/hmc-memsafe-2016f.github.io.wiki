@@ -18,7 +18,7 @@ Like `c/c++`, when a program is executed, `main` runs.
 
 For any type you create, you can make it printable using `#derive(debug)` on the line before it.  Then you can print it using "debug mode".
 ```rust
-println!("Hello {:?}",
+println!("Hello {:?}", varname)
 ```
 You can use `:#?` to print formatted (i.e. for JSON)
 
@@ -26,20 +26,15 @@ Recall, all variables are immutable by default. Use `mut` to declare them mutabl
 
 ### How to return
 A block of code is a sequence of statements (things ending in a semicolon)
-and an optional expression at the end.
+and an optional expression at the end, all enclosed by curly braces.
 
-The last expression in a block is the **value** of the code block.
+ * The last expression in a block, if present is the **value** of the code block, if not present the value is *unit*, written `()`.
+ * This is known as implicit return if it's done from a function.
+ * Everything you write in Rust is an expression or a statement.
+ * If it ends in a semicolon, it's a statement (value of `()`)
+ * Otherwise it's an expression
 
-This is known as implicit return if it's done from a function.
-
-Everytihing you write in Rust is an expression or a statement.
-
-Semicolon ending => statement
-
-Else => expression returns a nonunit
-
-Returning early? Anything weird with ruining RVO? Style of multiple points of
-exit?
+ > Style Nit: Avoid ending your function with a return statement, if it's at the end, you can just use the expression.
 
 ### Control Flow
 
