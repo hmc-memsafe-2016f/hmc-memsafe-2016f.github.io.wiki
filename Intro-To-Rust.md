@@ -84,6 +84,12 @@ struct Quotient {
 These fields are named, and must be named when creating an instance:
 `let quo = Quotient{ dividend: 4, divisor: 5 };`
 
+---
+
+All the types so far have been product types (think cartesian product, because we're taking
+an element from each of their constituent types).  There are also sum types. 
+(Something something algebraic data types?)
+
 ## Style Things
 
 We often make a function called `new`.  It bears some similarity to a "constructor" in `c/c++`, but
@@ -101,10 +107,6 @@ fn eval(&self) -> i64 {
   // eval
 }
 ```
-
-All the types so far have been product types (think cartesian product, because we're taking
-an element from each of their constituent types).  There are also sum types. 
-(Something something algebraic data types?)
 
 The rust ampersand we will talk about for now as a pointer or a reference, but we will
 become more precise as time goes on.
