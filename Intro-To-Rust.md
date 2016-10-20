@@ -150,5 +150,7 @@ Macros end with an exclamation point.
 `try!`
 Perhaps we want to read from a file, a bunch of things that might fail, and we
 want to halt early before continuing computation for too long.
-`try!(Ok(stuff)) => stuff`
-`try!(Err(err)) => return Err(err)`
+```code
+try!(Ok(stuff)) => stuff
+try!(Err(err)) => return Err(err)
+```
